@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50 иконок 2.5D Lottie</title>
+<meta name="claude:search" content="Fifty animated UI icons built as 2.5D Lottie animations from a Figma icon set, in two styles: silver glyphs with orange accents, and clear crystal glass with glowing orange cores. Icons tilt into a three-quarter view and move their parts; hovering or tapping plays one, a button plays the set as a wave, and a switch changes the style; shown on a dark background, together with example buttons, a search field, a bottom tab bar, a settings list and toast notifications that use the icons.">
+<style>
+:root{color-scheme:dark;--bg:#0e0e10;--tile:#151517;--ink:#ececef;--mute:#a2a2ac;--line:#2b2b31;--acc:#ff5a0a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0 0 18px;max-width:64ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+button{font:inherit;font-weight:500;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#151517;font-weight:600}
+button[aria-pressed=true]{border-color:var(--ink)}
+button:focus-visible,.tile:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.stat{color:var(--mute);font-size:14px;margin-left:auto}
+.seg{display:inline-flex;gap:6px;align-items:center}
+.seg>span{color:var(--mute);font-size:14px;margin-right:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cell,150px),1fr));gap:10px;list-style:none;margin:0;padding:0}
+.tile{background:var(--tile);border-radius:14px;display:flex;flex-direction:column;align-items:center;padding:10px 6px 10px;cursor:pointer;border:0;color:var(--mute);font:inherit;min-height:44px;width:100%}
+.lot{width:var(--icon,120px);height:var(--icon,120px)}
+.tile span{font-size:12px;line-height:1.3;margin-top:2px;overflow-wrap:anywhere;text-align:center}
+.note{color:var(--mute);font-size:14px;margin:20px 0 0;max-width:72ch}
+h2{font-size:22px;line-height:1.2;font-weight:600;margin:32px 0 6px;letter-spacing:-.005em}
+.sub{color:var(--mute);margin:0 0 16px;max-width:64ch;font-size:15px}
+.ui{columns:2 460px;column-gap:12px}
+.card{break-inside:avoid;margin:0 0 12px;background:var(--tile);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h3{margin:0;font-size:13px;font-weight:500;color:var(--mute);letter-spacing:.01em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ic{flex:none;pointer-events:none}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 18px 0 6px;border-radius:14px;background:#202024}
+.btn .ic{width:42px;height:42px;margin:-3px 0}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#151517;font-weight:600;padding-left:6px}
+.btn.primary .ic{width:46px;height:46px;margin:-4px -2px -4px 0}
+.btn.ghost{background:transparent;border-color:transparent;color:#ff9a7f}
+.btn.wide{width:100%;justify-content:center;min-height:56px;font-size:17px}
+.icon-btn{width:52px;height:52px;padding:0;border-radius:16px;display:grid;place-items:center;background:#202024}
+.icon-btn .ic{width:52px;height:52px}
+.search{display:flex;align-items:center;gap:4px;min-height:52px;border:1px solid var(--line);border-radius:14px;padding:0 14px 0 6px;background:#101012}
+.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.search .ic{width:46px;height:46px;margin:-3px 0}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:inherit;outline:none;min-height:48px}
+.search input::placeholder{color:var(--mute)}
+.tabs{display:flex;gap:4px;background:#101012;border:1px solid var(--line);border-radius:22px;padding:6px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;border:0;min-height:68px;padding:6px 0 8px;color:var(--mute);font-size:12px;font-weight:500;border-radius:16px;background:transparent}
+.tab .ic{width:46px;height:46px;margin:-4px 0 -2px}
+.tab[aria-current=page]{color:var(--ink);background:#202024}
+.tab .t{white-space:nowrap}
+@media (max-width:520px){.tab{font-size:11px}.tab:not([aria-current]) .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}}
+.push{margin-left:auto}
+@media (max-width:520px){.main-row{display:grid;grid-template-columns:1fr 1fr}.main-row .btn{justify-content:center}.main-row .btn.primary{grid-column:1/-1}.push{margin-left:0}}
+.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.list li+li{border-top:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:8px 16px 8px 8px;border:0;border-radius:0;text-align:left;background:transparent;font-weight:400}
+.item:hover{background:#18181b}
+.item .ic{width:50px;height:50px;margin:-3px 0}
+.item b{display:block;font-weight:500;font-size:15px;line-height:1.3}
+.item small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.item .chev{margin-left:auto;width:8px;height:8px;border-right:1px solid var(--mute);border-top:1px solid var(--mute);transform:rotate(45deg);flex:none}
+.toasts{display:flex;flex-direction:column;gap:8px;min-height:236px}
+.toast{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 6px;border-radius:16px;background:#1e1e22;border:1px solid var(--line)}
+.toast .ic{width:54px;height:54px;margin:-4px 0}
+.toast b{display:block;font-weight:500;font-size:15px;line-height:1.3}
+.toast small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.toast.in{animation:toast-in .28s cubic-bezier(.23,1,.32,1) both}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+</head>
+<body>
+<main>
+<h1>50 иконок, 2.5D Lottie</h1>
+<p class="lead">Иконки из фрейма General в двух стилях: серебро с оранжевым акцентом и прозрачный кристалл с оранжевой сердцевиной. В покое каждая выглядит как глиф из Figma. При проигрывании иконка поворачивается в 3/4 и показывает толщину, а её части двигаются. Ниже те же иконки в кнопках, навигации, списке и уведомлениях.</p>
+<div class="bar">
+<button class="main" id="wave" type="button">Проиграть все по очереди</button>
+<div class="seg" role="group" aria-label="Стиль"><span>Стиль</span><button type="button" id="st-silver" aria-pressed="false">Серебро</button><button type="button" id="st-crystal" aria-pressed="true">Кристалл</button></div>
+<div class="seg" role="group" aria-label="Размер"><button type="button" id="s64" aria-pressed="false">64 px</button><button type="button" id="s120" aria-pressed="true">120 px</button></div>
+<span class="stat" id="stat"></span>
+</div>
+<h2>Элементы интерфейса</h2>
+<p class="sub">Те же иконки внутри кнопок, навигации, списка и уведомлений. Иконка проигрывается при наведении, фокусе или нажатии на элемент.</p>
+<div class="ui">
+  <section class="card" aria-labelledby="c-btn">
+    <h3 id="c-btn">Кнопки</h3>
+    <div class="row main-row">
+      <button type="button" class="btn primary" data-icon="download-cloud-02"><span class="ic"></span>Скачать</button>
+      <button type="button" class="btn" data-icon="share-07"><span class="ic"></span>Поделиться</button>
+      <button type="button" class="btn" data-icon="edit-05"><span class="ic"></span>Изменить</button>
+    </div>
+    <div class="row">
+      <button type="button" class="icon-btn" data-icon="heart" aria-label="Добавить в избранное"><span class="ic"></span></button>
+      <button type="button" class="icon-btn" data-icon="bookmark-add" aria-label="Сохранить в закладки"><span class="ic"></span></button>
+      <button type="button" class="icon-btn" data-icon="link-01" aria-label="Скопировать ссылку"><span class="ic"></span></button>
+      <button type="button" class="icon-btn" data-icon="filter-funnel-01" aria-label="Фильтры"><span class="ic"></span></button>
+      <button type="button" class="icon-btn" data-icon="dots-horizontal" aria-label="Ещё"><span class="ic"></span></button>
+      <button type="button" class="btn ghost push" data-icon="trash-01"><span class="ic"></span>Удалить</button>
+    </div>
+    <button type="button" class="btn primary wide" data-icon="check-circle"><span class="ic"></span>Подтвердить оплату</button>
+    <button type="button" class="btn wide" data-icon="log-in-01"><span class="ic"></span>Войти по номеру телефона</button>
+  </section>
+  <section class="card" aria-labelledby="c-list">
+    <h3 id="c-list">Список настроек</h3>
+    <ul class="list">
+      <li><button type="button" class="item" data-icon="check-verified-01"><span class="ic"></span><span><b>Верификация</b><small>Профиль подтверждён</small></span><span class="chev" aria-hidden="true"></span></button></li>
+      <li><button type="button" class="item" data-icon="zap-circle"><span class="ic"></span><span><b>Уведомления</b><small>Push и SMS о каждой операции</small></span><span class="chev" aria-hidden="true"></span></button></li>
+      <li><button type="button" class="item" data-icon="translate-01"><span class="ic"></span><span><b>Язык</b><small>Русский</small></span><span class="chev" aria-hidden="true"></span></button></li>
+      <li><button type="button" class="item" data-icon="life-buoy-01"><span class="ic"></span><span><b>Поддержка</b><small>Ответ в чате за 5 минут</small></span><span class="chev" aria-hidden="true"></span></button></li>
+    </ul>
+  </section>
+  <section class="card" aria-labelledby="c-nav">
+    <h3 id="c-nav">Поиск и навигация</h3>
+    <label class="search" data-icon="search-lg"><span class="ic"></span><input type="search" placeholder="Поиск по операциям" aria-label="Поиск по операциям"></label>
+    <nav class="tabs" aria-label="Пример нижней навигации">
+      <button type="button" class="tab" data-icon="home-01" aria-current="page"><span class="ic"></span><span class="t">Главная</span></button>
+      <button type="button" class="tab" data-icon="activity"><span class="ic"></span><span class="t">Аналитика</span></button>
+      <button type="button" class="tab" data-icon="heart"><span class="ic"></span><span class="t">Избранное</span></button>
+      <button type="button" class="tab" data-icon="bookmark-check"><span class="ic"></span><span class="t">Сохранённое</span></button>
+      <button type="button" class="tab" data-icon="settings-01"><span class="ic"></span><span class="t">Настройки</span></button>
+    </nav>
+  </section>
+  <section class="card" aria-labelledby="c-toast">
+    <h3 id="c-toast">Уведомления</h3>
+    <div class="toasts" id="toasts" role="status" aria-live="polite">
+      <div class="toast" data-icon="check-circle"><span class="ic"></span><span><b>Файл сохранён</b><small>Выписка за декабрь, 2,4 МБ</small></span></div>
+      <div class="toast" data-icon="loading-02"><span class="ic"></span><span><b>Загрузка</b><small>Осталось около 12 секунд</small></span></div>
+      <div class="toast" data-icon="x-circle"><span class="ic"></span><span><b>Платёж не отправлен</b><small>Проверьте подключение и повторите</small></span></div>
+      <div class="toast" data-icon="info-circle"><span class="ic"></span><span><b>Лимит обновлён</b><small>Новый лимит действует с завтрашнего дня</small></span></div>
+    </div>
+    <button type="button" id="show-toasts">Показать уведомления</button>
+  </section>
+</div>
+<h2>Все 50 иконок</h2>
+<ul class="grid" id="grid"></ul>
+<p class="note">Каждая иконка лежит отдельным файлом Lottie (JSON, 60 кадров в секунду, 73 кадра, около 1,2 с). Растровых картинок внутри нет: только векторные фигуры, градиенты, повторитель для толщины, маски и размытие. Размытие (Gaussian Blur) нативные плееры iOS и Android могут не поддерживать: тогда тень станет резкой, а у кристалла пропадут мягкий блик и свечение сердцевины. Это нужно проверить на устройстве.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script>
+{
+  const NAMES = ["activity", "activity-heart", "anchor", "archive", "at-sign", "bookmark-add", "bookmark-check", "check", "check-circle", "check-verified-01", "cloud-blank-01", "copy-01", "dots-horizontal", "download-01", "download-cloud-02", "edit-01", "edit-05", "eye", "filter-funnel-01", "heart", "heart-circle", "hearts", "help-circle", "home-01", "home-smile", "info-circle", "life-buoy-01", "link-01", "link-broken-01", "loading-02", "log-in-01", "log-out-01", "menu-01", "minus-circle", "pin-01", "plus-circle", "save-01", "search-lg", "settings-01", "share-01", "share-07", "speedometer-03", "target-05", "tool-01", "translate-01", "trash-01", "upload-cloud-01", "x-circle", "zap", "zap-circle"];
+  const STATS = { silver: '50 файлов, 1681 КБ, в gzip 158 КБ', crystal: '50 файлов, 8027 КБ, в gzip 426 КБ' };
+  const grid = document.getElementById('grid');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let style = 'crystal', gen = 0;
+  const cache = {};
+  const data = (n) => { const k = style + '/' + n; if (!cache[k]) cache[k] = fetch(style === 'silver' ? 'icons/' + n + '.json' : 'icons/crystal/' + n + '.json').then(r => r.text()); return cache[k].then(t => JSON.parse(t)); };
+  const slots = [];
+  const slot = (box, name) => { const s = { box, name, anim: null }; slots.push(s); return s; };
+  const playSlot = (s) => { if (!s.anim) return; s.anim.goToAndStop(0, true); s.anim.play(); };
+  const loadSlot = (s) => {
+    const my = gen;
+    data(s.name).then(d => {
+      if (my !== gen) return;
+      const a = lottie.loadAnimation({ container: s.box, renderer: 'svg', loop: false, autoplay: false, animationData: d });
+      if (style === 'crystal' && s.name === 'check-circle') a.setSubframe(false);
+      a.addEventListener('complete', () => a.goToAndStop(0, true));
+      s.anim = a;
+    });
+  };
+  const gridSlots = new Map();
+  for (const n of NAMES) {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.className = 'tile'; b.type = 'button'; b.setAttribute('aria-label', n + ': проиграть анимацию');
+    const box = document.createElement('div'); box.className = 'lot'; box.setAttribute('aria-hidden', 'true');
+    const cap = document.createElement('span'); cap.textContent = n;
+    b.append(box, cap); li.append(b); grid.append(li);
+    const s = slot(box, n); gridSlots.set(n, s);
+    b.addEventListener('mouseenter', () => playSlot(s));
+    b.addEventListener('click', () => playSlot(s));
+  }
+  // icons inside interface elements
+  const uiSlots = new Map();
+  for (const el of document.querySelectorAll('.ui [data-icon]')) {
+    const box = el.querySelector('.ic'); box.setAttribute('aria-hidden', 'true');
+    const s = slot(box, el.dataset.icon); uiSlots.set(el, s);
+    if (el.classList.contains('toast')) continue;
+    const go = () => playSlot(s);
+    if (!reduce) el.addEventListener('mouseenter', go);
+    el.addEventListener(el.tagName === 'LABEL' ? 'focusin' : 'focus', go);
+    el.addEventListener('click', go);
+  }
+  for (const t of document.querySelectorAll('.tab')) t.addEventListener('click', () => {
+    for (const o of document.querySelectorAll('.tab')) o.removeAttribute('aria-current');
+    t.setAttribute('aria-current', 'page');
+  });
+  const toasts = [...document.querySelectorAll('.toast')];
+  const showToasts = () => {
+    toasts.forEach((t, i) => {
+      t.classList.remove('in'); void t.offsetWidth;
+      t.style.animationDelay = (reduce ? 0 : i * 140) + 'ms';
+      t.classList.add('in');
+      setTimeout(() => playSlot(uiSlots.get(t)), reduce ? 0 : i * 140 + 120);
+    });
+  };
+  document.getElementById('show-toasts').addEventListener('click', showToasts);
+  const setStyle = (v) => {
+    style = v; gen++;
+    for (const s of slots) { if (s.anim) s.anim.destroy(); s.anim = null; s.box.textContent = ''; }
+    slots.forEach(loadSlot);
+    document.getElementById('st-silver').setAttribute('aria-pressed', String(v === 'silver'));
+    document.getElementById('st-crystal').setAttribute('aria-pressed', String(v === 'crystal'));
+    document.getElementById('stat').textContent = STATS[v];
+  };
+  document.getElementById('st-silver').addEventListener('click', () => setStyle('silver'));
+  document.getElementById('st-crystal').addEventListener('click', () => setStyle('crystal'));
+  let timer = null;
+  document.getElementById('wave').addEventListener('click', () => {
+    clearInterval(timer); let i = 0;
+    timer = setInterval(() => { if (i >= NAMES.length) { clearInterval(timer); return; } playSlot(gridSlots.get(NAMES[i++])); }, reduce ? 400 : 140);
+  });
+  const size = (px, cell, on, off) => { document.documentElement.style.setProperty('--icon', px + 'px'); document.documentElement.style.setProperty('--cell', cell + 'px');
+    document.getElementById(on).setAttribute('aria-pressed', 'true'); document.getElementById(off).setAttribute('aria-pressed', 'false'); };
+  document.getElementById('s64').addEventListener('click', () => size(64, 100, 's64', 's120'));
+  document.getElementById('s120').addEventListener('click', () => size(120, 150, 's120', 's64'));
+  setStyle('crystal');
+}
+</script>
+</body>
+</html>

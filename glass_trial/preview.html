@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стекло: 3 иконки в 2.5D Lottie</title>
+<meta name="claude:search" content="Style exploration of three animated 2.5D Lottie icons (check in a circle, gear, heart) in three glass looks: frosted glass over an orange shape, clear crystal with an orange core, and translucent amber glass, next to the current silver version. Hover or tap plays an icon once; a switch shows them on a light or dark background.">
+<style>
+:root{color-scheme:light;--bg:#f6f6f7;--tile:#f1f1f1;--ink:#151517;--mute:#5c5c66;--line:#dcdce1;--acc:#ff5a0a}
+body[data-bg=dark]{color-scheme:dark;--bg:#0e0e10;--tile:#151517;--ink:#ececef;--mute:#a2a2ac;--line:#2b2b31}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .2s ease}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:600;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 18px;max-width:64ch;text-wrap:pretty}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.seg{display:inline-flex;gap:6px;align-items:center}
+.seg span{color:var(--mute);font-size:14px;margin-right:2px}
+button{font:inherit;font-weight:500;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button[aria-pressed=true]{border-color:var(--ink)}
+button:focus-visible,.tile:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.table{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.head{padding:0 4px 2px}
+.head b{display:block;font-weight:600;font-size:15px}
+.head small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.tile{background:var(--tile);border-radius:14px;display:flex;align-items:center;justify-content:center;aspect-ratio:1;cursor:pointer;border:0;padding:0;width:100%;transition:background .2s ease}
+.lot{width:86%;height:86%}
+.note{color:var(--mute);font-size:14px;margin:20px 0 0;max-width:72ch;text-wrap:pretty}
+.note p{margin:0 0 8px}
+@media (max-width:640px){.table{grid-template-columns:repeat(2,1fr)}.head.ref,.tile.ref{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+</head>
+<body data-bg="light">
+<main>
+<h1>Стекло на трёх иконках</h1>
+<p class="lead">Те же иконки и та же анимация, что в наборе из 50, в трёх вариантах стекла. Первая колонка — текущая серебряная версия для сравнения. Наведите курсор или нажмите на иконку, чтобы проиграть её.</p>
+<div class="bar">
+  <button class="main" id="all" type="button">Проиграть все</button>
+  <div class="seg" role="group" aria-label="Фон">
+    <span>Фон</span>
+    <button type="button" id="bg-light" aria-pressed="true">Светлый</button>
+    <button type="button" id="bg-dark" aria-pressed="false">Тёмный</button>
+  </div>
+</div>
+<div class="table" id="table"></div>
+<div class="note">
+  <p>Матовое стекло: перед оранжевой фигурой стоит матовая пластина, под стеклом фигура размыта, за его краем и в отверстии шестерёнки — резкая. Кристалл: прозрачный корпус с оранжевой сердцевиной, тень собирается по краю, середина пропускает свет. Янтарь: полупрозрачное оранжевое стекло, края темнее середины, при перевороте галочка видна сквозь стекло.</p>
+  <p>Вес одной иконки: серебро 16–38 КБ (2–4 КБ в gzip), стекло 66–154 КБ (3–8 КБ в gzip). В браузере всё отрисовывается полностью. Размытие под матовым стеклом и под тенью сделано эффектом Gaussian Blur, нативные плееры iOS и Android могут его не поддерживать: тогда матовое стекло станет прозрачным, а тень — резкой. Это нужно проверить на устройстве.</p>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script>
+(() => {
+  const styles = [
+    { id: 'silver', name: 'Сейчас', sub: 'серебро и оранжевый акцент', ref: true },
+    { id: 'frosted', name: 'Матовое стекло', sub: 'пластина перед оранжевой фигурой' },
+    { id: 'crystal', name: 'Кристалл', sub: 'оранжевая сердцевина внутри' },
+    { id: 'amber', name: 'Янтарь', sub: 'полупрозрачное оранжевое стекло' }
+  ];
+  const icons = [
+    { id: 'check-circle', label: 'Галочка в круге' },
+    { id: 'settings-01', label: 'Шестерёнка' },
+    { id: 'heart', label: 'Сердце' }
+  ];
+  const table = document.getElementById('table');
+  const anims = [];
+  for (const s of styles) {
+    const h = document.createElement('div');
+    h.className = 'head' + (s.ref ? ' ref' : '');
+    h.innerHTML = `<b>${s.name}</b><small>${s.sub}</small>`;
+    table.appendChild(h);
+  }
+  for (const ic of icons) {
+    for (const s of styles) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tile' + (s.ref ? ' ref' : '');
+      b.setAttribute('aria-label', `${ic.label}, ${s.name}: проиграть анимацию`);
+      const box = document.createElement('div');
+      box.className = 'lot';
+      box.setAttribute('aria-hidden', 'true');
+      b.appendChild(box);
+      table.appendChild(b);
+      const entry = { a: null };
+      anims.push(entry);
+      fetch(`icons/${ic.id}--${s.id}.json`).then(r => r.json()).then(d => {
+        const a = lottie.loadAnimation({ container: box, renderer: 'svg', loop: false, autoplay: false, animationData: d,
+          rendererSettings: { preserveAspectRatio: 'xMidYMid meet' } });
+        a.setSubframe(false);
+        a.addEventListener('complete', () => a.goToAndStop(0, true));
+        entry.a = a;
+      });
+      const play = () => { if (!entry.a) return; entry.a.goToAndStop(0, true); entry.a.play(); };
+      b.addEventListener('mouseenter', play);
+      b.addEventListener('click', play);
+    }
+  }
+  document.getElementById('all').addEventListener('click', () => {
+    anims.forEach((e, i) => setTimeout(() => { if (e.a) { e.a.goToAndStop(0, true); e.a.play(); } }, (i % 4) * 70 + Math.floor(i / 4) * 140));
+  });
+  const setBg = (v) => {
+    document.body.dataset.bg = v;
+    document.getElementById('bg-light').setAttribute('aria-pressed', String(v === 'light'));
+    document.getElementById('bg-dark').setAttribute('aria-pressed', String(v === 'dark'));
+  };
+  document.getElementById('bg-light').addEventListener('click', () => setBg('light'));
+  document.getElementById('bg-dark').addEventListener('click', () => setBg('dark'));
+})();
+</script>
+</body>
+</html>
